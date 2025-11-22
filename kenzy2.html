@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Kenzy — From Omar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(120deg, #ffdde1, #ee9ca7);
+      overflow-x: hidden;
+      color: #4a2c2a;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 40px;
+      animation: pulse 3s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .scene {
+      display: none;
+      animation: fadeIn 1.5s forwards;
+      padding: 40px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating-heart {
+      position: fixed;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+    .love-note {
+      position: fixed;
+      font-size: 1.2rem;
+      opacity: 0.8;
+      animation: drift 12s linear infinite;
+    }
+
+    @keyframes drift {
+      0% { transform: translateX(-50px); }
+      50% { transform: translateX(50px); }
+      100% { transform: translateX(-50px); }
+    }
+
+    .button {
+      padding: 12px 24px;
+      margin: 15px;
+      border: none;
+      background: #fff3f5;
+      border-radius: 15px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.15);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #ffe6ea;
+      transform: scale(1.05);
+    }
+
+    .letter-box {
+      margin: 0 auto;
+      width: 80%;
+      max-width: 600px;
+      padding: 20px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 15px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      font-size: 1.3rem;
+      line-height: 1.6;
+      display: inline-block;
+      min-height: 150px;
+    }
+
+    .star {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      transition: 0.4s;
+    }
+
+    #gameCanvas {
+      margin-top: 25px;
+      width: 320px;
+      height: 400px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 20px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>For My Kenzy — My One and Only</h1>
+
+  <!-- Scene 1 -->
+  <div id="scene1" class="scene" style="display:block;">
+    <h2>Welcome, my love ❤️</h2>
+    <p>You’re here… and that alone makes my world brighter.</p>
+    <button class="button" onclick="nextScene(2)">Step Into Our Moments</button>
+  </div>
+
+  <!-- Scene 2: Floating Love Notes -->
+  <div id="scene2" class="scene">
+    <h2>Little whispers for you, Kenzy…</h2>
+    <p>These words float because my heart does when I think of you.</p>
+    <button class="button" onclick="nextScene(3)">Continue</button>
+  </div>
+
+  <!-- Scene 3: Heartbeat Moment -->
+  <div id="scene3" class="scene">
+    <h2>Every beat says your name</h2>
+    <div style="font-size:100px; animation:pulse 1.5s infinite;">❤️</div>
+    <p>My heart has only one direction… and it always leads to you.</p>
+    <button class="button" onclick="nextScene(4)">Continue</button>
+  </div>
+
+  <!-- Scene 4: Romantic Letter -->
+  <div id="scene4" class="scene">
+    <h2>A letter from Omar to his Kenzy</h2>
+    <div id="letter" class="letter-box"></div>
+    <button class="button" onclick="nextScene(5)">Next</button>
+  </div>
+
+  <!-- Scene 5: Game Selection--> 
+  <div id="scene5" class="scene">
+    <h2>Light the Stars, My Love ⭐</h2>
+    <canvas id="gameCanvas"></canvas>
+    <p>Every star you touch lights up with one thing: my love for you.</p>
+    <button class="button" onclick="nextScene(6)">Last Surprise</button>
+  </div>
+
+  <!-- Scene 6: Song Button -->
+  <div id="scene6" class="scene">
+    <h2>Our Song 🎶</h2>
+    <p>Press this, my love… it’s the song I feel for you.</p>
+    <a href="https://www.youtube.com/watch?v=gqmvi5X7HJU" target="_blank">
+      <button class="button">Play Our Song</button>
+    </a>
+  </div>
+
+  <script>
+    function nextScene(num) {
+      document.querySelectorAll('.scene').forEach(s => s.style.display='none');
+      document.getElementById('scene'+num).style.display='block';
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = '❤️';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.bottom = '-20px';
+      h.style.fontSize = (20 + Math.random()*20) + 'px';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),6000);
+    },700);
+
+    // Floating love notes
+    const notes = ["My Kenzy", "My happiness", "My peace", "My darling", "My angel", "Omar loves you"];
+    notes.forEach((n,i)=>{
+      const e=document.createElement('div');
+      e.className='love-note';
+      e.textContent=n;
+      e.style.top = (10 + i*12) + 'vh';
+      e.style.left = Math.random()*60 + 'vw';
+      document.body.appendChild(e);
+    });
+
+    // Typing romantic letter
+    const letterText = "My beautiful Kenzy،Every day I discover more reasons to fall for you. You are softness, comfort, beauty, and the calm my heart always searched for. With every look, every laugh, every simple moment—life feels warmer. If you ever doubt anything, never doubt this: Omar is yours, completely.";
+    let i = 0;
+    function typeLetter() {
+      if (i < letterText.length) {
+        document.getElementById('letter').innerText += letterText.charAt(i);
+        i++;
+        setTimeout(typeLetter, 40);
+      }
+    }
+    typeLetter();
+
+    // Star lighting mini-game
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const stars = [];
+
+    for (let s = 0; s < 25; s++) {
+      stars.push({ x: Math.random()*300+10, y: Math.random()*380+10, lit:false });
+    }
+
+    canvas.addEventListener('click', e => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      stars.forEach(st => {
+        if (Math.hypot(st.x-x, st.y-y) < 20) st.lit = true;
+      });
+      drawStars();
+    });
+
+    function drawStars() {
+      ctx.clearRect(0,0,320,400);
+      stars.forEach(st => {
+        ctx.beginPath();
+        ctx.arc(st.x,st.y,6,0,Math.PI*2);
+        ctx.fillStyle = st.lit ? 'white' : 'rgba(255,255,255,0.3)';
+        ctx.fill();
+      });
+    }
+
+    drawStars();
+  </script>
+</body>
+</html>
